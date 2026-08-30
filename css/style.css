@@ -1,0 +1,191 @@
+/* =========================================
+        SSMS VERSION 1.0
+        Dark Green Theme
+========================================= */
+
+:root{
+
+    --primary:#1B4332;
+    --primary-light:#2D6A4F;
+    --primary-hover:#40916C;
+
+    --background:#F5F7FA;
+    --card:#FFFFFF;
+    --text:#212529;
+    --white:#FFFFFF;
+
+    --shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:var(--background);
+
+}
+
+.wrapper{
+
+    display:flex;
+    min-height:100vh;
+
+}
+
+/*==========================
+        SIDEBAR
+==========================*/
+
+.sidebar{
+
+    width:260px;
+    background:var(--primary);
+    color:var(--white);
+    min-height:100vh;
+    box-shadow:var(--shadow);
+
+}
+
+.logo{
+
+    padding:28px;
+    font-size:30px;
+    font-weight:700;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.sidebar ul{
+
+    list-style:none;
+    padding:20px 0;
+
+}
+
+.sidebar ul li{
+
+    margin:8px 15px;
+
+}
+
+.sidebar ul li a{
+
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:14px 18px;
+    border-radius:10px;
+    transition:.30s;
+
+}
+
+.sidebar ul li a i{
+
+    width:28px;
+
+}
+
+.sidebar ul li a:hover{
+
+    background:var(--primary-hover);
+
+}
+
+.sidebar ul li:first-child a{
+
+    background:var(--primary-light);
+
+}
+
+/*==========================
+        MAIN
+==========================*/
+
+.main{
+
+    flex:1;
+
+}
+
+/*==========================
+        TOPBAR
+==========================*/
+
+.topbar{
+
+    height:80px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 30px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.topbar h3{
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+.topbar i{
+
+    font-size:20px;
+
+    margin-left:18px;
+
+    cursor:pointer;
+
+    color:var(--primary);
+
+    transition:.3s;
+
+}
+
+.topbar i:hover{
+
+    color:var(--primary-hover);
+
+}
+
+/*==========================
+        CONTENT
+==========================*/
+
+.content{
+
+    padding:35px;
+
+}
+
+.content h2{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+
+}
+
+.content p{
+
+    font-size:20px;
+
+    color:#666;
+
+}

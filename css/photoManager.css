@@ -1,0 +1,40 @@
+/* =====================================
+   Photo Manager
+===================================== */
+
+.photo-card{
+
+    border-radius:12px;
+
+}
+
+.photo-preview{
+
+    width:140px;
+    height:170px;
+
+    object-fit:cover;
+
+    border:2px solid #198754;
+
+    border-radius:8px;
+
+    background:#f8f9fa;
+
+    padding:4px;
+
+}
+
+.photo-preview:hover{
+
+    transform:scale(1.03);
+
+    transition:.3s;
+
+}
+
+.photo-card button{
+
+    min-width:140px;
+
+}

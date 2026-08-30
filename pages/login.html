@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Basic -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SSMS Version 1.0</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- ✅ CSS Files (اب راستہ بدل گیا ہے - ایک لیول اوپر) -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        /* =========================================
+           Login Page Specific Styles
+        ========================================= */
+        body {
+            background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #40916C 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 420px;
+            width: 100%;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .login-card .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-card .logo i {
+            font-size: 48px;
+            color: #1B4332;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 50%;
+        }
+
+        .login-card .logo h3 {
+            margin-top: 15px;
+            font-weight: 700;
+            color: #1B4332;
+        }
+
+        .login-card .logo p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-floating {
+            margin-bottom: 15px;
+        }
+
+        .form-floating .form-control {
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .form-floating .form-control:focus {
+            border-color: #1B4332;
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+        }
+
+        .form-floating label {
+            color: #888;
+            font-weight: 400;
+        }
+
+        .btn-login {
+            background: #1B4332;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            background: #2D6A4F;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert-container {
+            margin-bottom: 15px;
+        }
+
+        .alert {
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .login-footer a {
+            color: #1B4332;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            z-index: 10;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .password-toggle:hover {
+            color: #1B4332;
+        }
+
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .back-home:hover {
+            background: rgba(255, 255, 255, 0.4);
+            color: #1B4332;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+            border-width: 0.2em;
+        }
+
+        @media (max-width: 576px) {
+            .login-card {
+                padding: 25px;
+                margin: 15px;
+            }
+
+            .login-card .logo i {
+                font-size: 36px;
+                padding: 12px;
+            }
+
+            .login-card .logo h3 {
+                font-size: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Back to Home Link -->
+    <a href="../index.html" class="back-home">
+        <i class="fa-solid fa-arrow-left me-2"></i>Home
+    </a>
+
+    <div class="login-card">
+
+        <!-- Logo -->
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>SSMS</h3>
+            <p>Student School Management System</p>
+        </div>
+
+        <!-- Alert Container -->
+        <div id="alertContainer" class="alert-container"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" autocomplete="off">
+
+            <!-- Email -->
+            <div class="form-floating">
+                <input type="email" class="form-control" id="email" placeholder="Email" required>
+                <label for="email"><i class="fa-solid fa-envelope me-2"></i>Email</label>
+            </div>
+
+            <!-- Password -->
+            <div class="form-floating position-relative">
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+                <label for="password"><i class="fa-solid fa-lock me-2"></i>Password</label>
+                <button type="button" class="password-toggle" id="togglePassword">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn-login" id="loginBtn">
+                <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+                Login
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p style="margin-bottom: 8px; color: #555;">
+                Don't have an account? 
+                <a href="./signup.html">Sign Up</a>
+            </p>
+            <span>SSMS Version 1.0</span>
+            <br>
+            Developed by Muhammad Imran
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ Firebase Login JS (اب راستہ بدل گیا ہے) -->
+    <script type="module">
+        // =========================================
+        // SSMS Version 1.0 - Firebase Login
+        // =========================================
+
+        console.log("✅ Firebase Login Page Loaded");
+
+        // Import Firebase modules
+        import { 
+            auth, 
+            signInWithEmailAndPassword,
+            onAuthStateChanged
+        } from '../js/firebase-config.js';
+
+        // =========================================
+        // DOM Elements
+        // =========================================
+
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const alertContainer = document.getElementById("alertContainer");
+        const togglePassword = document.getElementById("togglePassword");
+        const loginBtn = document.getElementById("loginBtn");
+
+        // =========================================
+        // Show/Hide Password
+        // =========================================
+
+        togglePassword.addEventListener("click", function() {
+            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+            passwordInput.setAttribute("type", type);
+            this.querySelector("i").classList.toggle("fa-eye");
+            this.querySelector("i").classList.toggle("fa-eye-slash");
+        });
+
+        // =========================================
+        // Show Alert Function
+        // =========================================
+
+        function showAlert(message, type = "danger") {
+            const alertClass = type === "success" ? "alert-success" : 
+                             type === "warning" ? "alert-warning" : "alert-danger";
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    <i class="fa-solid ${type === 'success' ? 'fa-check-circle' : 'fa-circle-exclamation'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+
+            // Auto dismiss after 5 seconds
+            setTimeout(() => {
+                const alert = alertContainer.querySelector(".alert");
+                if (alert) {
+                    alert.classList.remove("show");
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // =========================================
+        // Clear Alert
+        // =========================================
+
+        function clearAlert() {
+            alertContainer.innerHTML = "";
+        }
+
+        // =========================================
+        // Set Loading State
+        // =========================================
+
+        function setLoading(isLoading) {
+            loginBtn.disabled = isLoading;
+            if (isLoading) {
+                loginBtn.innerHTML = `
+                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                    Logging in...
+                `;
+            } else {
+                loginBtn.innerHTML = `
+                    <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+                    Login
+                `;
+            }
+        }
+
+        // =========================================
+        // Login Function - Firebase
+        // =========================================
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            clearAlert();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!email || !password) {
+                showAlert("❌ Please enter both email and password!", "danger");
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                // Sign in with Firebase
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                console.log("✅ Login successful:", user.email);
+                
+                // Save user session
+                localStorage.setItem("ssmsUser", JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    loginTime: new Date().toISOString()
+                }));
+
+                showAlert(`✅ Welcome ${user.email}! Redirecting...`, "success");
+
+                // Redirect after 1 second
+                setTimeout(() => {
+                    window.location.href = "./dashboard.html";
+                }, 1000);
+
+            } catch (error) {
+                let errorMessage = "❌ Login failed!";
+                
+                // Firebase error messages
+                switch (error.code) {
+                    case 'auth/user-not-found':
+                        errorMessage = "❌ No user found with this email!";
+                        break;
+                    case 'auth/wrong-password':
+                        errorMessage = "❌ Incorrect password!";
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage = "❌ Invalid email format!";
+                        break;
+                    case 'auth/user-disabled':
+                        errorMessage = "❌ This account has been disabled!";
+                        break;
+                    case 'auth/too-many-requests':
+                        errorMessage = "❌ Too many attempts! Please try again later.";
+                        break;
+                    default:
+                        errorMessage = `❌ ${error.message}`;
+                }
+                
+                console.error("❌ Login error:", error.code, error.message);
+                showAlert(errorMessage, "danger");
+                passwordInput.value = "";
+                passwordInput.focus();
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // =========================================
+        // Check Auth State
+        // =========================================
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("👤 User already logged in:", user.email);
+                // Auto redirect to dashboard
+                window.location.href = "./dashboard.html";
+            } else {
+                console.log("👤 No user logged in");
+                emailInput.focus();
+            }
+        });
+
+        // =========================================
+        // Event Listeners
+        // =========================================
+
+        loginForm.addEventListener("submit", handleLogin);
+
+        // Enter key support
+        passwordInput.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                loginForm.dispatchEvent(new Event("submit"));
+            }
+        });
+
+        emailInput.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                passwordInput.focus();
+            }
+        });
+
+        console.log("✅ Firebase Login System initialized!");
+    </script>
+
+</body>
+
+</html>

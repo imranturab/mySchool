@@ -1,0 +1,171 @@
+/* =====================================
+   SSMS Version 1.0
+   Student Profile Module
+===================================== */
+
+body{
+    background:#f4f6f9;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =====================================
+   Page Header
+===================================== */
+
+h2{
+    font-weight:700;
+}
+
+.text-success{
+    color:#146c43 !important;
+}
+
+/* =====================================
+   Cards
+===================================== */
+
+.card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.card-header{
+    background:#146c43 !important;
+    color:#fff;
+    font-weight:600;
+    font-size:17px;
+}
+
+/* =====================================
+   Profile Header
+===================================== */
+
+#profilePhoto{
+
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    border:5px solid #198754;
+
+    background:#fff;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.card-body h3{
+
+    font-weight:700;
+
+    color:#198754;
+
+}
+
+/* =====================================
+   Labels
+===================================== */
+
+strong{
+
+    color:#444;
+
+}
+
+.badge{
+
+    font-size:14px;
+
+    padding:8px 15px;
+
+}
+
+/* =====================================
+   Buttons
+===================================== */
+
+.btn{
+
+    border-radius:8px;
+
+    font-weight:600;
+
+}
+
+.btn-success{
+
+    background:#198754;
+
+    border:none;
+
+}
+
+.btn-success:hover{
+
+    background:#146c43;
+
+}
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width:768px){
+
+    #profilePhoto{
+
+        width:130px;
+        height:130px;
+
+        margin-bottom:20px;
+
+    }
+
+    .card-body{
+
+        text-align:center;
+
+    }
+
+}
+
+/* =====================================
+   Print Profile
+===================================== */
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    .container-fluid {
+        padding: 0 !important;
+    }
+
+    .btn,
+    button {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        break-inside: avoid;
+    }
+
+    .card-header {
+        color: #000 !important;
+        background: #f1f1f1 !important;
+        border-bottom: 1px solid #ddd !important;
+    }
+
+    .text-success {
+        color: #000 !important;
+    }
+
+}

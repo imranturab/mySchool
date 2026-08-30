@@ -1,0 +1,152 @@
+.student-header
+
+.student-toolbar
+
+.student-table
+
+.student-card
+
+.student-avatar
+
+.student-status
+
+.student-action
+/* ==========================================
+   Student Page
+========================================== */
+
+.content{
+    padding:30px;
+}
+
+/* ==========================================
+   Page Header
+========================================== */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.page-header h2{
+    font-size:30px;
+    font-weight:700;
+    color:#1d4d3a;
+    margin-bottom:5px;
+}
+
+.page-header p{
+    color:#6c757d;
+    margin:0;
+}
+
+.page-header .btn{
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* ==========================================
+   Toolbar
+========================================== */
+
+.toolbar{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+.toolbar input,
+.toolbar select{
+    height:48px;
+    border-radius:10px;
+}
+
+.toolbar .btn{
+    height:48px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* ==========================================
+   Student Table
+========================================== */
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead th{
+    background:#1d4d3a;
+    color:white;
+    border:none;
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table tbody td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table-hover tbody tr:hover{
+    background:#eef8f2;
+}
+
+/* ==========================================
+   Card
+========================================== */
+
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* ==========================================
+   Empty State
+========================================== */
+
+.table tbody i{
+    color:#adb5bd;
+}
+
+.table tbody h5{
+    margin-top:15px;
+    color:#495057;
+}
+
+.table tbody p{
+    color:#6c757d;
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+    .page-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .page-header .btn{
+        width:100%;
+    }
+
+}
+
+
+
+
+
+
+
+
+

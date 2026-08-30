@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SSMS Dashboard</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            SSMS
+
+        </div>
+
+        <ul>
+
+            <li><a href="#"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+
+            <li><a href="students.html"><i class="fa-solid fa-user-graduate"></i> Students</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-school"></i> Classes</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-book"></i> Subjects</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-square-poll-vertical"></i> Results</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-money-bill-wave"></i> Fees</a></li>
+
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+    <!-- ==========================
+        TOPBAR
+========================== -->
+
+<nav class="topbar">
+
+    <div class="top-left">
+
+        <button class="menu-btn">
+
+            <i class="fa fa-bars"></i>
+
+        </button>
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" placeholder="Search here...">
+
+        </div>
+
+    </div>
+
+    <div class="top-right">
+
+        <span id="todayDate"></span>
+
+        <i class="fa-solid fa-bell"></i>
+
+        <div class="profile">
+
+            <i class="fa-solid fa-circle-user"></i>
+
+            <span>Admin</span>
+
+        </div>
+
+    </div>
+
+</nav>
+
+        <!-- Content -->
+
+        <div class="content">
+
+            <h2 class="page-title">Dashboard Overview</h2>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="card-icon">
+            <i class="fa-solid fa-user-graduate"></i>
+        </div>
+        <h3 id="studentCount">0</h3>
+        <p>Total Students</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="card-icon">
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <h3 id="teacherCount">0</h3>
+        <p>Total Teachers</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="card-icon">
+            <i class="fa-solid fa-school"></i>
+        </div>
+        <h3 id="classCount">0</h3>
+        <p>Total Classes</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="card-icon">
+            <i class="fa-solid fa-book"></i>
+        </div>
+        <h3 id="subjectCount">0</h3>
+        <p>Total Subjects</p>
+    </div>
+
+</div>
+
+<div class="chart-section">
+
+    <div class="chart-card">
+        <h4>Student Statistics</h4>
+        <canvas id="studentChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h4>Attendance Overview</h4>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+</div>
+
+<!-- ==========================
+     Dashboard Widgets
+========================== -->
+
+<div class="widget-section">
+
+    <!-- Recent Activities -->
+    <div class="widget-card">
+
+        <h4>Recent Activities</h4>
+
+        <ul class="activity-list">
+
+            <li><i class="fa-solid fa-user-plus"></i> New Student Added</li>
+
+            <li><i class="fa-solid fa-money-bill-wave"></i> Fee Received</li>
+
+            <li><i class="fa-solid fa-chalkboard-user"></i> Teacher Updated</li>
+
+            <li><i class="fa-solid fa-book"></i> New Subject Created</li>
+
+            <li><i class="fa-solid fa-calendar-check"></i> Attendance Submitted</li>
+
+        </ul>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="widget-card">
+
+        <h4>Quick Actions</h4>
+
+        <div class="quick-actions">
+
+            <button><i class="fa-solid fa-user-plus"></i> Add Student</button>
+
+            <button><i class="fa-solid fa-user-tie"></i> Add Teacher</button>
+
+            <button><i class="fa-solid fa-school"></i> Add Class</button>
+
+            <button><i class="fa-solid fa-book"></i> Add Subject</button>
+
+            <button><i class="fa-solid fa-money-bill-wave"></i> Collect Fee</button>
+
+            <button><i class="fa-solid fa-calendar-check"></i> Attendance</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================
+     Calendar & Notifications
+========================== -->
+
+<div class="bottom-section">
+
+    <!-- Calendar -->
+
+    <div class="widget-card">
+
+        <h4>
+            <i class="fa-solid fa-calendar-days"></i>
+            Calendar
+        </h4>
+
+        <div id="calendar"></div>
+
+    </div>
+
+    <!-- Notifications -->
+
+    <div class="widget-card">
+
+        <h4>
+            <i class="fa-solid fa-bell"></i>
+            Notifications
+        </h4>
+
+        <ul class="notification-list">
+
+            <li>📢 School will remain closed on Friday.</li>
+
+            <li>📝 Mid-Term Exams start from 15 August.</li>
+
+            <li>💰 Fee submission deadline: 10 August.</li>
+
+            <li>🎉 Annual Sports Week announced.</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+                <!-- ==========================
+     Fee Summary & Notices
+========================== -->
+
+<div class="info-section">
+
+    <!-- Fee Summary -->
+
+    <div class="widget-card">
+
+        <h4>
+            <i class="fa-solid fa-money-bill-wave"></i>
+            Fee Summary
+        </h4>
+
+        <div class="fee-grid">
+
+            <div class="fee-box">
+                <span>Today's Collection</span>
+                <h3>Rs. 45,000</h3>
+            </div>
+
+            <div class="fee-box">
+                <span>This Month</span>
+                <h3>Rs. 780,000</h3>
+            </div>
+
+            <div class="fee-box">
+                <span>Pending Fees</span>
+                <h3>Rs. 125,000</h3>
+            </div>
+
+            <div class="fee-box">
+                <span>Paid Students</span>
+                <h3>1085</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- School Notices -->
+
+    <div class="widget-card">
+
+        <h4>
+            <i class="fa-solid fa-bullhorn"></i>
+            School Notices
+        </h4>
+
+        <div class="notice-list">
+
+            <div class="notice-item">
+                📢 Parent-Teacher Meeting on Friday
+            </div>
+
+            <div class="notice-item">
+                📝 Mid-Term Date Sheet Uploaded
+            </div>
+
+            <div class="notice-item">
+                🎉 Independence Day Celebration
+            </div>
+
+            <div class="notice-item">
+                📚 Admissions Open for New Session
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+            <p>
+
+                Professional School Management System
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

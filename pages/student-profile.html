@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | SSMS Version 1.0</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/student-profile.css">
+
+    <style>
+        .edit-section { display: none; }
+        .profile-value { font-size: 1.1rem; padding: 5px 0; }
+        .view-section { display: block; }
+        #saveProfileBtn, #cancelEditBtn { display: none; }
+        .form-control-sm { font-size: 0.9rem; }
+    </style>
+
+</head>
+
+<body class="bg-light">
+
+<div class="container-fluid py-4">
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="mb-3"></div>
+
+    <!-- ===================================== -->
+    <!-- Page Header -->
+    <!-- ===================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold text-success">
+                <i class="fa-solid fa-id-card"></i>
+                Student Profile
+            </h2>
+            <p class="text-muted mb-0">
+                Complete Student Information Record
+            </p>
+        </div>
+
+        <button class="btn btn-success" id="backToStudentsBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </button>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Profile Header -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <!-- Student Photo -->
+                <div class="col-md-3 text-center">
+
+                    <img
+                        src="../images/avatar.png"
+                        class="rounded-circle border shadow-sm"
+                        width="170"
+                        height="170"
+                        alt="Student Photo"
+                        id="profilePhoto"
+                        style="object-fit: cover;"
+                        onerror="this.src='../images/avatar.png';">
+
+                    <!-- Hidden Photo Input -->
+                    <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;">
+
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-success" id="uploadPhotoBtn">
+                            <i class="fa-solid fa-camera"></i> Change Photo
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Student Summary -->
+                <div class="col-md-9">
+
+                    <h3 class="fw-bold mb-3" id="profileStudentName">
+                        N/A
+                    </h3>
+
+                    <div class="row">
+
+                        <!-- Roll Number -->
+                        <div class="col-md-4 mb-3">
+                            <strong>Roll No :</strong>
+                            <br>
+                            <span id="profileRollNo">N/A</span>
+                        </div>
+
+                        <!-- Registration -->
+                        <div class="col-md-4 mb-3">
+                            <strong>Registration :</strong>
+                            <br>
+                            <span id="profileRegistration">N/A</span>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-md-4 mb-3">
+                            <strong>Status :</strong>
+                            <br>
+                            <span class="badge bg-success" id="profileStatus">Active</span>
+                        </div>
+
+                        <!-- Class -->
+                        <div class="col-md-4 mb-3">
+                            <strong>Class :</strong>
+                            <br>
+                            <span id="profileClass">N/A</span>
+                        </div>
+
+                        <!-- Section -->
+                        <div class="col-md-4 mb-3">
+                            <strong>Section :</strong>
+                            <br>
+                            <span id="profileSection">N/A</span>
+                        </div>
+
+                        <!-- Session -->
+                        <div class="col-md-4 mb-3">
+                            <strong>Session :</strong>
+                            <br>
+                            <span id="profileSession">N/A</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Basic Information - View Mode -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 view-section">
+
+        <div class="card-header bg-success text-white">
+            <i class="fa-solid fa-user me-2"></i>
+            Basic Information
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Student Name</label>
+                    <div class="profile-value" id="basicStudentName">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Father / Guardian Name</label>
+                    <div class="profile-value" id="profileFatherName">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Gender</label>
+                    <div class="profile-value" id="profileGender">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Date of Birth</label>
+                    <div class="profile-value" id="profileDOB">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Roll Number</label>
+                    <div class="profile-value" id="basicRollNo">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Class</label>
+                    <div class="profile-value" id="basicClass">N/A</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Basic Information - Edit Mode -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 edit-section">
+
+        <div class="card-header bg-warning text-dark">
+            <i class="fa-solid fa-pen me-2"></i>
+            Edit Basic Information
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Student Name</label>
+                    <input type="text" class="form-control form-control-sm" id="editStudentName">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Father Name</label>
+                    <input type="text" class="form-control form-control-sm" id="editFatherName">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Roll Number</label>
+                    <input type="text" class="form-control form-control-sm" id="editRollNo">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Class</label>
+                    <select class="form-select form-select-sm" id="editClass">
+                        <option value="">Select</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Section</label>
+                    <select class="form-select form-select-sm" id="editSection">
+                        <option value="">Select</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Phone Number</label>
+                    <input type="tel" class="form-control form-control-sm" id="editPhone" maxlength="11">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Gender</label>
+                    <select class="form-select form-select-sm" id="editGender">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Date of Birth</label>
+                    <input type="date" class="form-control form-control-sm" id="editDOB">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Address</label>
+                    <input type="text" class="form-control form-control-sm" id="editAddress">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Mother Name</label>
+                    <input type="text" class="form-control form-control-sm" id="editMotherName">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Blood Group</label>
+                    <select class="form-select form-select-sm" id="editBloodGroup">
+                        <option value="">Select</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Emergency Contact</label>
+                    <input type="tel" class="form-control form-control-sm" id="editEmergencyContact" maxlength="11">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Medical Notes</label>
+                    <input type="text" class="form-control form-control-sm" id="editMedicalNotes">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Library Member</label>
+                    <select class="form-select form-select-sm" id="editLibraryMember">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Library Card No</label>
+                    <input type="text" class="form-control form-control-sm" id="editLibraryCardNo">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Books Issued</label>
+                    <input type="number" class="form-control form-control-sm" id="editBooksIssued" min="0" value="0">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Transport Required</label>
+                    <select class="form-select form-select-sm" id="editTransportRequired">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Transport Route</label>
+                    <input type="text" class="form-control form-control-sm" id="editTransportRoute">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Transport Vehicle</label>
+                    <input type="text" class="form-control form-control-sm" id="editTransportVehicle">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">B-Form</label>
+                    <input type="text" class="form-control form-control-sm" id="editBForm">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Birth Certificate</label>
+                    <input type="text" class="form-control form-control-sm" id="editBirthCertificate">
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Other Documents</label>
+                    <input type="text" class="form-control form-control-sm" id="editOtherDocuments">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Academic Information -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 view-section">
+
+        <div class="card-header bg-success text-white">
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+            Academic Information
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Class</label>
+                    <div class="profile-value" id="academicClass">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Section</label>
+                    <div class="profile-value" id="academicSection">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Academic Session</label>
+                    <div class="profile-value" id="academicSession">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Roll Number</label>
+                    <div class="profile-value" id="academicRollNo">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Student Status</label>
+                    <div class="profile-value">
+                        <span class="badge bg-success" id="academicStatus">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Personal Information -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 view-section">
+
+        <div class="card-header bg-success text-white">
+            <i class="fa-solid fa-address-card me-2"></i>
+            Personal Information
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Student Name</label>
+                    <div class="profile-value" id="personalStudentName">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Father / Guardian</label>
+                    <div class="profile-value" id="personalFatherName">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Gender</label>
+                    <div class="profile-value" id="personalGender">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Date of Birth</label>
+                    <div class="profile-value" id="personalDOB">N/A</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Mother Name</label>
+                    <div class="profile-value" id="profileMotherName">Not Provided</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Blood Group</label>
+                    <div class="profile-value" id="profileBloodGroup">Not Provided</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Contact Information -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 view-section">
+
+        <div class="card-header bg-success text-white">
+            <i class="fa-solid fa-phone me-2"></i>
+            Contact Information
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Phone Number</label>
+                    <div class="profile-value" id="profilePhone">Not Provided</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Address</label>
+                    <div class="profile-value" id="profileAddress">Not Provided</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Medical Information -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 view-section">
+
+        <div class="card-header bg-success text-white">
+            <i class="fa-solid fa-heart-pulse me-2"></i>
+            Medical Information
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Blood Group</label>
+                    <div class="profile-value" id="medicalBloodGroup">Not Provided</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Medical Notes</label>
+                    <div class="profile-value" id="medicalNotes">Not Provided</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Emergency Contact</label>
+                    <div class="profile-value" id="emergencyContact">Not Provided</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- Library Information -->
+    <!-- ===================================== -->
+
+    <div class="card shadow-sm mb-4 view-section">
+
+        <div class="card-header bg-success text-white">
+            <i class="fa-solid fa-book me-2"></i>
+            Library Information
+            <span class="badge bg-light text-success ms-2">Optional</span>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Library Member</label>
+                    <div class="profile-value" id="libraryMember">Not Available</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Library Card No</label>
+                    <div class="profile-value" id="libraryCardNo">Not Provided</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold text-muted">Books Issued</label>
+                    <div class="profile-value" id="booksIssued">0</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+<!-- ===================================== -->
+<!-- Transport Information - VIEW MODE -->
+<!-- ===================================== -->
+
+<div class="card shadow-sm mb-4 view-section">
+
+    <div class="card-header bg-success text-white">
+        <i class="fa-solid fa-bus me-2"></i>
+        Transport Information
+        <span class="badge bg-light text-success ms-2">Optional</span>
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold text-muted">Transport Required</label>
+                <div class="profile-value" id="transportRequired">Not Provided</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold text-muted">Route</label>
+                <div class="profile-value" id="transportRoute">Not Provided</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold text-muted">Vehicle</label>
+                <div class="profile-value" id="transportVehicle">Not Provided</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- Transport Information - EDIT MODE -->
+<!-- ===================================== -->
+
+<div class="card shadow-sm mb-4 edit-section">
+
+    <div class="card-header bg-warning text-dark">
+        <i class="fa-solid fa-pen me-2"></i>
+        Edit Transport Information
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold">Transport Required</label>
+                <select class="form-select form-select-sm" id="editTransportRequired">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold">Route</label>
+                <input type="text" class="form-control form-control-sm" id="editTransportRoute" placeholder="Enter route">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold">Vehicle</label>
+                <input type="text" class="form-control form-control-sm" id="editTransportVehicle" placeholder="Enter vehicle">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- Documents - VIEW MODE -->
+<!-- ===================================== -->
+
+<div class="card shadow-sm mb-4 view-section">
+
+    <div class="card-header bg-success text-white">
+        <i class="fa-solid fa-file me-2"></i>
+        Documents
+        <span class="badge bg-light text-success ms-2">Optional</span>
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold text-muted">B-Form / Form-B</label>
+                <div class="profile-value" id="bForm">Not Provided</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold text-muted">Birth Certificate</label>
+                <div class="profile-value" id="birthCertificate">Not Provided</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold text-muted">Other Documents</label>
+                <div class="profile-value" id="otherDocuments">Not Provided</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- Documents - EDIT MODE -->
+<!-- ===================================== -->
+
+<div class="card shadow-sm mb-4 edit-section">
+
+    <div class="card-header bg-warning text-dark">
+        <i class="fa-solid fa-pen me-2"></i>
+        Edit Documents
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold">B-Form / Form-B</label>
+                <input type="text" class="form-control form-control-sm" id="editBForm" placeholder="Enter B-Form number">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold">Birth Certificate</label>
+                <input type="text" class="form-control form-control-sm" id="editBirthCertificate" placeholder="Enter certificate number">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold">Other Documents</label>
+                <input type="text" class="form-control form-control-sm" id="editOtherDocuments" placeholder="Enter other documents">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- System Information -->
+<!-- ===================================== -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-success text-white">
+
+        <i class="fa-solid fa-database me-2"></i>
+
+        System Information
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <!-- Record Status -->
+
+            <div class="col-md-6 mb-3">
+
+                <label class="fw-bold text-muted">
+                    Record Status
+                </label>
+
+                <div class="profile-value">
+
+                    <span
+                        class="badge bg-success"
+                        id="systemRecordStatus">
+                        Active
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Student Record -->
+
+            <div class="col-md-6 mb-3">
+
+                <label class="fw-bold text-muted">
+                    Student Record
+                </label>
+
+                <div class="profile-value"
+                     id="systemStudentRecord">
+                    SSMS Version 1.0
+                </div>
+
+            </div>
+
+
+            <!-- Data Source -->
+
+            <div class="col-md-6 mb-3">
+
+                <label class="fw-bold text-muted">
+                    Data Source
+                </label>
+
+                <div class="profile-value"
+                     id="systemDataSource">
+                    Local Storage
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- ===================================== -->
+    <!-- Action Buttons -->
+    <!-- ===================================== -->
+
+    <div class="text-center mb-5">
+
+        <!-- Edit Button -->
+        <button class="btn btn-primary me-2" id="editProfileBtn">
+            <i class="fa-solid fa-pen"></i>
+            Edit
+        </button>
+
+        <!-- Save Button (Hidden by default) -->
+        <button class="btn btn-success me-2" id="saveProfileBtn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Update Student
+        </button>
+
+        <!-- Cancel Button (Hidden by default) -->
+        <button class="btn btn-secondary me-2" id="cancelEditBtn">
+            <i class="fa-solid fa-times"></i>
+            Cancel
+        </button>
+
+        <!-- Print Button -->
+       <button
+    class="btn btn-warning me-2"
+    id="printProfileBtn">
+
+    <i class="fa-solid fa-print"></i>
+    Print
+
+</button>
+
+        <!-- Export Excel Button -->
+        <button class="btn btn-success" onclick="exportProfileToExcel()">
+            <i class="fa-solid fa-file-excel"></i>
+            Export Excel
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- Student Profile JS -->
+<script src="../js/student-profile.js"></script>
+
+<script>
+    // =====================================
+    // Additional Functionality
+    // =====================================
+
+    // Export Profile to Excel
+    function exportProfileToExcel() {
+        alert("📊 Exporting profile to Excel...");
+        // Add your export logic here
+    }
+
+    // Upload Photo Button
+    document.getElementById('uploadPhotoBtn')?.addEventListener('click', function() {
+        document.getElementById('profilePhotoInput').click();
+    });
+
+    // Back Button
+    document.getElementById('backToStudentsBtn')?.addEventListener('click', function() {
+        window.location.href = 'students.html';
+    });
+
+    console.log("✅ Profile page loaded successfully!");
+</script>
+
+</body>
+
+</html>
